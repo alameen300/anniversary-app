@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aziza ❤️ Ameen | Our Love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+
+.card{
+  background:rgba(255,255,255,0.96);
+  border-radius:22px;
+  padding:28px;
+  width:92%;
+  max-width:480px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,.25);
+  z-index:5;
+  animation:fadeIn 1.5s ease
+}
+.hidden{display:none}
+
+h1{color:#e63946;margin:5px 0}
+p{color:#333;line-height:1.6}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+#openBtn{background:#e63946;color:#fff}
+
+/* Envelope */
+.envelope{
+  width:200px;height:120px;
+  background:#e63946;
+  position:relative;
+  margin:20px auto;
+  border-radius:6px;
+}
+.envelope:before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:0;height:0;
+  border-left:100px solid transparent;
+  border-right:100px solid transparent;
+  border-top:60px solid #ff9aa2;
+}
+
+/* Slideshow */
+.slideshow img{
+  width:100%;
+  border-radius:15px;
+  animation:zoom 4s ease-in-out infinite;
+}
+.caption{margin-top:10px;font-style:italic;color:#e63946}
+
+@keyframes zoom{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1}}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  color:red;
+  font-size:18px;
+  animation:fall 5s linear infinite;
+  opacity:.7
+}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+<audio id="music" loop>
+  <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Surprise Start -->
+<div class="card" id="startCard">
+  <h1>For Aziza Only 💖</h1>
+  <p>I have something special for you…</p>
+  <div class="envelope"></div>
+  <button id="openBtn">Open My Heart 💌</button>
+</div>
+
+<!-- Main Content -->
+<div class="card hidden" id="mainCard">
+  <h1>Happy Anniversary</h1>
+  <p><strong>Aziza Ameen</strong><br>8 February 2025</p>
+
+  <div class="slideshow">
+    <img id="slide" src="photo1.jpg">
+    <div class="caption" id="caption"></div>
+  </div>
+
+  <p id="timer"></p>
+
+  <p id="letter"></p>
+</div>
+
+<script>
+/* PHOTOS & CAPTIONS */
+const slides=[
+ {img:'photo1.jpg',cap:'The smile that changed my life ❤️'},
+ {img:'photo2.jpg',cap:'Every moment with you feels like home'},
+ {img:'photo3.jpg',cap:'You made my world softer'},
+ {img:'photo4.jpg',cap:'My strongest support, always'},
+ {img:'photo5.jpg',cap:'Your courage inspires me daily'},
+ {img:'photo6.jpg',cap:'Laughing with you is my peace'},
+ {img:'photo7.jpg',cap:'Together is my favorite place'},
+ {img:'photo8.jpg',cap:'You are my answered prayer'},
+ {img:'photo9.jpg',cap:'My wife, my friend, my love'},
+ {img:'photo10.jpg',cap:'Forever starts and ends with you'}
+];
+let i=0;
+
+/* LETTER */
+const letterText=`My dearest Aziza,\n\nFrom the day you entered my life, everything changed. Your strength, your patience, and your love made me a better man.\n\nHappy Anniversary my wife, my friend. You are the bravest girl I have ever seen, and I am so proud of you for who you are.\n\nNo matter where life takes us, my heart will always choose you. Today, tomorrow, and for all the years Allah grants us together. ❤️`;
+
+/* START */
+document.getElementById('openBtn').onclick=()=>{
+  document.getElementById('startCard').classList.add('hidden');
+  document.getElementById('mainCard').classList.remove('hidden');
+  document.getElementById('music').play();
+  startSlideshow();
+  typeLetter();
+  startHearts();
+  startFireworks();
+  startTimer();
+}
+
+/* SLIDESHOW */
+function startSlideshow(){
+  setInterval(()=>{
+    i=(i+1)%slides.length;
+    slide.src=slides[i].img;
+    caption.innerText=slides[i].cap;
+  },4000)
+}
+
+/* LETTER TYPING */
+function typeLetter(){
+  let j=0;
+  setInterval(()=>{
+    if(j<letterText.length){
+      letter.innerHTML+=letterText[j]==='\n'?'<br>':letterText[j];
+      j++;
+    }
+  },40)
+}
+
+/* HEART RAIN */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤';
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=15+Math.random()*20+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000)
+  },250)
+}
+
+/* TIMER */
+function startTimer(){
+  const start=new Date('2025-02-08T00:00:00');
+  setInterval(()=>{
+    const now=new Date();
+    const diff=now-start;
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor(diff/3600000)%24;
+    const m=Math.floor(diff/60000)%60;
+    timer.innerHTML=`Together for ${d} days ${h} hours ${m} minutes ❤️`;
+  },1000)
+}
+
+/* FIREWORKS */
+const c=document.getElementById('fireworks'),ctx=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+function startFireworks(){
+  setInterval(()=>{
+    const x=Math.random()*c.width;
+    const y=Math.random()*c.height/2;
+    for(let i=0;i<60;i++){
+      ctx.beginPath();
+      ctx.arc(x,y,Math.random()*3+1,0,Math.PI*2);
+      ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+      ctx.fill();
+    }
+  },700)
+}
+</script>
+</body>
+</html>
